@@ -1,0 +1,27 @@
+# Ejemplo ilustrativo de configuración de servicio en clúster (Docker Swarm)
+# Demuestra replicación, alta disponibilidad, balanceo y tolerancia a fallos.
+
+services:
+  web_servicio:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: sena-web-servicio:1.0
+    ports:
+      - "8080:80"
+    deploy:
+      mode: replicated
+      replicas: 3
+      restart_policy:
+        condition: on-failure
+        delay: 5s
+        max_attempts: 3
+      update_config:
+        parallelism: 1
+        delay: 10s
+        failure_action: rollback
+    healthcheck:
+      test: ["CMD-SHELL", "apachectl -t || exit 1"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

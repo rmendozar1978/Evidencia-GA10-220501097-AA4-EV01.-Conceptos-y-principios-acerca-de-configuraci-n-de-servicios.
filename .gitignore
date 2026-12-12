@@ -1,0 +1,11 @@
+# Logs y archivos temporales del sistema
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Entornos locales o dependencias opcionales
+.env
+node_modules/
+__pycache__/

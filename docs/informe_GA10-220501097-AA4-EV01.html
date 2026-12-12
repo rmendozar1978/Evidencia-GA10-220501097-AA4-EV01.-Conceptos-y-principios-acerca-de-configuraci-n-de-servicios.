@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>GA10-220501097-AA4-EV01 - Conceptos y principios acerca de configuración de servicios</title>
+  <style>
+    @page {
+      size: letter;
+      margin: 2.2cm 2.2cm 2.2cm 2.2cm;
+      @bottom-right {
+        content: "Página " counter(page) " de " counter(pages);
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        font-size: 9pt;
+        color: #5a6772;
+      }
+      @bottom-left {
+        content: "GA10-220501097-AA4-EV01 | SENA - Ficha 3235898";
+        font-family: "Segoe UI", Calibri, Arial, sans-serif;
+        font-size: 9pt;
+        color: #5a6772;
+      }
+    }
+
+    @page :first {
+      margin: 1.8cm 2.2cm 1.8cm 2.2cm;
+      @bottom-right { content: none; }
+      @bottom-left { content: none; }
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: "Segoe UI", Calibri, Arial, sans-serif;
+      font-size: 10.4pt;
+      line-height: 1.5;
+      color: #1f2937;
+      margin: 0;
+      padding: 0;
+      background: #ffffff;
+    }
+
+    /* Portada estilo SENA según referencia */
+    .cover-page {
+      page-break-after: always;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      text-align: center;
+      min-height: 92vh;
+      padding-top: 0.4cm;
+    }
+
+    .cover-page p {
+      text-align: center;
+    }
+
+    .cover-logo {
+      margin-bottom: 1.1cm;
+    }
+
+    .cover-title {
+      font-size: 14pt;
+      font-weight: 700;
+      letter-spacing: 0.3px;
+      color: #111827;
+      text-transform: uppercase;
+      margin: 0 0 1.05cm 0;
+      max-width: 15.5cm;
+      line-height: 1.4;
+    }
+
+    .cover-label {
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 0.45cm 0;
+    }
+
+    .cover-code {
+      font-size: 14.5pt;
+      font-weight: 700;
+      color: #111827;
+      margin: 0 0 1.15cm 0;
+    }
+
+    .cover-block {
+      margin-bottom: 1.0cm;
+    }
+
+    .cover-block p {
+      margin: 0.22cm 0;
+      font-size: 11.5pt;
+      font-weight: 700;
+      color: #111827;
+    }
+
+    .cover-spacer {
+      height: 0.35cm;
+    }
+
+    /* Estructura de contenido */
+    h1 {
+      font-size: 15pt;
+      color: #0a2342;
+      border-bottom: 2.5px solid #39a900;
+      padding-bottom: 5px;
+      margin-top: 22px;
+      margin-bottom: 12px;
+      break-after: avoid;
+    }
+
+    h2 {
+      font-size: 12.5pt;
+      color: #0a2342;
+      margin-top: 18px;
+      margin-bottom: 8px;
+      break-after: avoid;
+    }
+
+    h3 {
+      font-size: 11pt;
+      color: #1e3a5f;
+      margin-top: 13px;
+      margin-bottom: 6px;
+      break-after: avoid;
+    }
+
+    p {
+      margin: 0 0 10px 0;
+      text-align: justify;
+    }
+
+    ul, ol {
+      margin: 0 0 12px 0;
+      padding-left: 22px;
+    }
+
+    li {
+      margin-bottom: 5px;
+      text-align: justify;
+    }
+
+    /* Tabla de contenido */
+    .toc-box {
+      background: #f8fafc;
+      border: 1px solid #dbe3ec;
+      border-left: 4px solid #0a2342;
+      border-radius: 4px;
+      padding: 14px 20px;
+      margin-bottom: 18px;
+      page-break-after: always;
+    }
+
+    .toc-title {
+      font-size: 14pt;
+      font-weight: 700;
+      color: #0a2342;
+      margin: 0 0 12px 0;
+    }
+
+    .toc-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+    }
+
+    .toc-list li {
+      padding: 4px 0;
+      border-bottom: 1px dotted #cbd5e1;
+      font-size: 10.5pt;
+      text-align: left;
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .toc-list li.toc-sub {
+      padding-left: 20px;
+      font-size: 10pt;
+      color: #334155;
+    }
+
+    .toc-pg {
+      color: #475569;
+      font-weight: 600;
+      padding-left: 12px;
+    }
+
+    /* Cajas informativas */
+    .callout {
+      background: #f0f7ff;
+      border-left: 4px solid #0a2342;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 4px 4px 0;
+      break-inside: avoid;
+    }
+
+    .callout-green {
+      background: #f3faf0;
+      border-left: 4px solid #39a900;
+      padding: 10px 14px;
+      margin: 12px 0;
+      border-radius: 0 4px 4px 0;
+      break-inside: avoid;
+    }
+
+    .callout strong {
+      color: #0a2342;
+    }
+
+    /* Tablas */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 12px 0 16px 0;
+      font-size: 9.5pt;
+    }
+
+    thead {
+      display: table-header-group;
+    }
+
+    tr {
+      break-inside: avoid;
+    }
+
+    th {
+      background-color: #0a2342;
+      color: #ffffff;
+      text-align: left;
+      padding: 8px 10px;
+      font-weight: 600;
+      border: 1px solid #0a2342;
+    }
+
+    td {
+      padding: 7px 10px;
+      border: 1px solid #cbd5e1;
+      vertical-align: top;
+      text-align: left;
+    }
+
+    tr:nth-child(even) td {
+      background-color: #f8fafc;
+    }
+
+    /* Figuras y diagramas */
+    .figure {
+      margin: 14px 0 18px 0;
+      text-align: center;
+      break-inside: avoid;
+    }
+
+    .figure-caption {
+      font-size: 9.2pt;
+      color: #475569;
+      margin-top: 6px;
+      text-align: center;
+      font-style: italic;
+    }
+
+    code {
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 9.3pt;
+      background: #f1f5f9;
+      padding: 1px 4px;
+      border-radius: 3px;
+      color: #0f172a;
+    }
+
+    /* Referencias APA 7 */
+    .apa-ref {
+      padding-left: 1.27cm;
+      text-indent: -1.27cm;
+      margin-bottom: 10px;
+      text-align: left;
+      font-size: 10.2pt;
+      line-height: 1.5;
+      word-break: break-word;
+    }
+
+    .section-break {
+      page-break-before: always;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PORTADA -->
+  <section class="cover-page">
+    <div class="cover-logo">
+      <svg width="132" height="132" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" aria-label="Logo SENA">
+        <!-- Fondo circular azul oscuro -->
+        <circle cx="100" cy="100" r="96" fill="#0a2342" />
+        <!-- Anillo tricolor exterior -->
+        <!-- Amarillo (arco superior) -->
+        <path d="M 35 62 A 75 75 0 0 1 165 62" fill="none" stroke="#ffcd00" stroke-width="5.5" stroke-linecap="round" />
+        <!-- Azul (arcos laterales) -->
+        <path d="M 32 68 A 75 75 0 0 0 36 142" fill="none" stroke="#003893" stroke-width="5.5" stroke-linecap="round" />
+        <path d="M 168 68 A 75 75 0 0 1 164 142" fill="none" stroke="#003893" stroke-width="5.5" stroke-linecap="round" />
+        <!-- Rojo (arco inferior) -->
+        <path d="M 40 147 A 75 75 0 0 0 160 147" fill="none" stroke="#c8102e" stroke-width="5.5" stroke-linecap="round" />
+
+        <!-- Emblema SENA blanco central -->
+        <circle cx="100" cy="60" r="7.5" fill="#ffffff" />
+        <text x="100" y="88" text-anchor="middle" fill="#ffffff" font-family="Arial, Helvetica, sans-serif" font-weight="900" font-size="22" letter-spacing="1">SENA</text>
+        <!-- Brazos y piernas estilizadas -->
+        <path d="M 67 98 L 93 98 L 71 124" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 133 98 L 107 98 L 129 124" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round" />
+        <path d="M 97 104 L 84 128" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" />
+        <path d="M 103 104 L 116 128" fill="none" stroke="#ffffff" stroke-width="6.5" stroke-linecap="round" />
+        <!-- Barras tricolor inferiores -->
+        <rect x="82" y="139" width="11" height="3.2" fill="#ffcd00" rx="1" />
+        <rect x="94.5" y="139" width="11" height="3.2" fill="#003893" rx="1" />
+        <rect x="107" y="139" width="11" height="3.2" fill="#c8102e" rx="1" />
+      </svg>
+    </div>
+
+    <h1 class="cover-title" style="border:none; padding:0;">
+      CONCEPTOS Y PRINCIPIOS ACERCA DE CONFIGURACIÓN DE SERVICIOS.
+    </h1>
+
+    <p class="cover-label">Evidencia:</p>
+    <p class="cover-code">GA10-220501097-AA4-EV01.</p>
+
+    <div class="cover-block">
+      <p>Presentado por:</p>
+      <div class="cover-spacer"></div>
+      <p>Ronald Fabian Mendoza Rodríguez</p>
+      <p>Juan Sebastián Ávila</p>
+    </div>
+
+    <div class="cover-block">
+      <p>Servicio Nacional de Aprendizaje SENA</p>
+    </div>
+
+    <div class="cover-block">
+      <p>Tecnólogo en Análisis y Desarrollo de Software</p>
+      <p>Ficha:</p>
+      <p>3235898</p>
+      <p>2026</p>
+    </div>
+  </section>
+
+  <!-- TABLA DE CONTENIDO -->
+  <section class="toc-box">
+    <div class="toc-title">Tabla de Contenido</div>
+    <ul class="toc-list">
+      <li><span><strong>1.</strong> Introducción</span><span class="toc-pg">3</span></li>
+      <li><span><strong>2.</strong> Objetivos</span><span class="toc-pg">3</span></li>
+      <li class="toc-sub"><span>2.1. Objetivo general</span><span class="toc-pg">3</span></li>
+      <li class="toc-sub"><span>2.2. Objetivos específicos</span><span class="toc-pg">3</span></li>
+      <li><span><strong>3.</strong> Desarrollo de la temática</span><span class="toc-pg">4</span></li>
+      <li class="toc-sub"><span>3.1. Arquitectura de clústeres</span><span class="toc-pg">4</span></li>
+      <li class="toc-sub"><span>3.2. Características, herramientas y tecnologías en clústeres</span><span class="toc-pg">4</span></li>
+      <li class="toc-sub"><span>3.3. Tipos de clústeres</span><span class="toc-pg">6</span></li>
+      <li class="toc-sub"><span>3.4. Tipos de procesamiento en clústeres</span><span class="toc-pg">6</span></li>
+      <li class="toc-sub"><span>3.5. Ventajas y desventajas de las arquitecturas de clústeres</span><span class="toc-pg">7</span></li>
+      <li class="toc-sub"><span>3.6. Análisis de riesgo, análisis de impacto (BIA) y gestión de prioridad</span><span class="toc-pg">7</span></li>
+      <li class="toc-sub"><span>3.7. Recuperación de desastres (DRP), RPO y RTO</span><span class="toc-pg">7</span></li>
+      <li class="toc-sub"><span>3.8. Planes de continuidad del negocio (BCP), gestión de crisis y pruebas de operación</span><span class="toc-pg">9</span></li>
+      <li><span><strong>4.</strong> Conclusiones</span><span class="toc-pg">10</span></li>
+      <li><span><strong>5.</strong> Referencias bibliográficas (Normas APA 7.ª edición)</span><span class="toc-pg">10</span></li>
+    </ul>
+  </section>
+
+  <!-- 1. INTRODUCCIÓN -->
+  <section>
+    <h1>1. Introducción</h1>
+    <p>
+      En los entornos digitales contemporáneos, la prestación continua y confiable de servicios de software depende de una infraestructura capaz de absorber fallos de hardware, picos de demanda, errores operativos y eventos disruptivos sin comprometer la integridad de los datos ni la experiencia de los usuarios. Tal como se establece en el componente formativo <em>Tecnologías de virtualización: desde servidores hasta contenedores</em> (Servicio Nacional de Aprendizaje [SENA], 2024), la virtualización de servidores mediante hipervisores y la virtualización a nivel de sistema operativo mediante contenedores constituyen la base sobre la que se despliegan las arquitecturas modernas en la nube.
+    </p>
+    <p>
+      Sin embargo, ejecutar máquinas virtuales o contenedores aislados en un único servidor físico sigue exponiendo los servicios a un punto único de fallo. Para superar esta limitación, la ingeniería de sistemas y servicios adopta arquitecturas de <strong>clústeres</strong>, en las cuales múltiples nodos físicos o virtuales colaboran de forma coordinada para ofrecer alta disponibilidad, balanceo de carga, almacenamiento distribuido y cómputo de alto rendimiento.
+    </p>
+    <p>
+      A la par del diseño técnico de los clústeres, las organizaciones requieren marcos metodológicos y estratégicos que aseguren la resiliencia operativa. Conceptos como el análisis de riesgo, el análisis de impacto en el negocio (BIA), la gestión de prioridad, la recuperación ante desastres (DRP), las métricas <strong>RPO</strong> y <strong>RTO</strong>, los planes de continuidad del negocio (BCP), la gestión de crisis y las pruebas periódicas de operación permiten alinear la arquitectura tecnológica con las necesidades reales de continuidad de la organización. El presente informe consolida estos principios como parte de la evidencia <strong>GA10-220501097-AA4-EV01</strong>.
+    </p>
+  </section>
+
+  <!-- 2. OBJETIVOS -->
+  <section>
+    <h1>2. Objetivos</h1>
+    <h2>2.1. Objetivo general</h2>
+    <p>
+      Consolidar los conceptos, principios arquitectónicos y lineamientos operativos relacionados con los clústeres de servidores, la gestión de riesgos e impacto, la recuperación ante desastres (RPO y RTO), los planes de continuidad del negocio, la gestión de crisis y las pruebas de operación aplicados a la configuración de servicios de TI.
+    </p>
+
+    <h2>2.2. Objetivos específicos</h2>
+    <ul>
+      <li>Identificar las características esenciales, las herramientas y tecnologías, los tipos de clústeres, los modelos de procesamiento y las ventajas y desventajas que presentan las arquitecturas de clústeres.</li>
+      <li>Analizar la articulación entre el análisis de riesgo, el análisis de impacto en el negocio (BIA) y la gestión de prioridad como base para proteger los servicios críticos.</li>
+      <li>Comprender el rol de los planes de recuperación ante desastres (DRP), los objetivos RPO y RTO, los planes de continuidad del negocio (BCP), la gestión de crisis y las pruebas de operación conforme a estándares internacionales como ISO 22301 y guías técnicas como NIST SP 800-34.</li>
+    </ul>
+  </section>
+
+  <!-- 3. DESARROLLO DE LA TEMÁTICA -->
+  <section class="section-break">
+    <h1>3. Desarrollo de la Temática</h1>
+
+    <h2>3.1. Arquitectura de clústeres</h2>
+    <p>
+      Un <strong>clúster</strong> (del inglés <em>cluster</em>, racimo o agrupación) es un conjunto de computadoras o nodos independientes —físicos o virtualizados— interconectados mediante una red de alta velocidad que trabajan de manera coordinada bajo una capa de gestión común, presentándose ante los usuarios y las aplicaciones como un único sistema unificado.
+    </p>
+    <p>
+      En la práctica moderna, los nodos de un clúster suelen apoyarse en tecnologías de virtualización y contenedorización. Mientras que los hipervisores permiten dividir servidores físicos en máquinas virtuales independientes (VMware, VirtualBox, Microsoft Hyper-V o QEMU), los contenedores comparten el núcleo del sistema operativo anfitrión para empaquetar aplicaciones con sus binarios y librerías (Docker), logrando portabilidad, menor consumo de recursos y escalado ágil (SENA, 2024). Los clústeres llevan estas capacidades a escala multi-nodo al coordinar múltiples instancias de forma resiliente.
+    </p>
+
+    <div class="figure">
+      <svg width="100%" height="235" viewBox="0 0 740 235" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Arquitectura general de clúster">
+        <rect x="0" y="0" width="740" height="235" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+
+        <!-- Clientes -->
+        <rect x="20" y="80" width="110" height="70" rx="6" fill="#0a2342" />
+        <text x="75" y="109" text-anchor="middle" fill="#ffffff" font-size="11.5" font-weight="700">Clientes /</text>
+        <text x="75" y="126" text-anchor="middle" fill="#cbd5e1" font-size="10.5">Usuarios y APIs</text>
+
+        <!-- Flecha 1 -->
+        <line x1="130" y1="115" x2="170" y2="115" stroke="#334155" stroke-width="2" />
+        <polygon points="170,110 180,115 170,120" fill="#334155" />
+
+        <!-- Balanceador / VIP -->
+        <rect x="180" y="70" width="135" height="90" rx="6" fill="#1e3a5f" />
+        <text x="247" y="102" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Balanceador / VIP</text>
+        <text x="247" y="120" text-anchor="middle" fill="#dbeafe" font-size="9.5">HAProxy / MetalLB</text>
+        <text x="247" y="135" text-anchor="middle" fill="#dbeafe" font-size="9.5">Ingress / Routing Mesh</text>
+
+        <!-- Flechas hacia nodos -->
+        <line x1="315" y1="95" x2="355" y2="52" stroke="#334155" stroke-width="1.8" />
+        <line x1="315" y1="115" x2="355" y2="115" stroke="#334155" stroke-width="1.8" />
+        <line x1="315" y1="135" x2="355" y2="178" stroke="#334155" stroke-width="1.8" />
+
+        <!-- Plano de control -->
+        <rect x="355" y="16" width="215" height="58" rx="6" fill="#39a900" />
+        <text x="462" y="38" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="700">Plano de Control y Consenso</text>
+        <text x="462" y="55" text-anchor="middle" fill="#f0fdf4" font-size="9.5">Kubernetes (etcd) / Swarm Raft / Pacemaker</text>
+
+        <!-- Nodos Worker -->
+        <rect x="355" y="88" width="215" height="55" rx="6" fill="#ffffff" stroke="#0a2342" stroke-width="1.8" />
+        <text x="462" y="110" text-anchor="middle" fill="#0a2342" font-size="10.8" font-weight="700">Nodo 1 &amp; Nodo 2 (Worker)</text>
+        <text x="462" y="127" text-anchor="middle" fill="#475569" font-size="9.5">Contenedores (Docker) / Máquinas Virtuales</text>
+
+        <rect x="355" y="156" width="215" height="55" rx="6" fill="#ffffff" stroke="#0a2342" stroke-width="1.8" />
+        <text x="462" y="178" text-anchor="middle" fill="#0a2342" font-size="10.8" font-weight="700">Nodo N (Respaldo / Réplica)</text>
+        <text x="462" y="195" text-anchor="middle" fill="#475569" font-size="9.5">Conmutación automática por fallo (Failover)</text>
+
+        <!-- Flechas a Almacenamiento -->
+        <line x1="570" y1="115" x2="602" y2="115" stroke="#334155" stroke-width="1.8" />
+        <line x1="570" y1="183" x2="602" y2="145" stroke="#334155" stroke-width="1.8" />
+
+        <!-- Almacenamiento distribuido -->
+        <rect x="602" y="68" width="118" height="104" rx="6" fill="#0f172a" />
+        <text x="661" y="102" text-anchor="middle" fill="#ffffff" font-size="10.8" font-weight="700">Almacenamiento</text>
+        <text x="661" y="118" text-anchor="middle" fill="#ffffff" font-size="10.8" font-weight="700">Distribuido</text>
+        <text x="661" y="138" text-anchor="middle" fill="#94a3b8" font-size="9.2">Ceph / SAN /</text>
+        <text x="661" y="152" text-anchor="middle" fill="#94a3b8" font-size="9.2">Volúmenes replicados</text>
+      </svg>
+      <div class="figure-caption">Figura 1. Esquema conceptual de una arquitectura de clúster con balanceo de carga, plano de control y almacenamiento distribuido. Elaboración propia.</div>
+    </div>
+
+    <h2>3.2. Características, herramientas y tecnologías en clústeres</h2>
+    <p>Las arquitecturas de clústeres comparten un conjunto de características fundamentales que garantizan la confiabilidad y el desempeño de los servicios:</p>
+    <ul>
+      <li><strong>Alta disponibilidad y tolerancia a fallos:</strong> si un nodo falla, sus cargas de trabajo y servicios se reasignan automáticamente a otro nodo sano (<em>failover</em>) sin pérdida prolongada del servicio.</li>
+      <li><strong>Escalabilidad horizontal:</strong> permite incrementar la capacidad de cómputo o almacenamiento agregando nuevos nodos al clúster sin detener la operación.</li>
+      <li><strong>Consenso y sincronización de estado:</strong> los nodos gestores mantienen una visión consistente del clúster mediante algoritmos de consenso distribuido (como Raft en <code>etcd</code> y Docker Swarm, o Paxos en monitores de Ceph) y mecanismos de latido (<em>heartbeats</em>).</li>
+      <li><strong>Transparencia de acceso:</strong> el cliente consume el servicio mediante una dirección IP virtual (VIP) o punto de entrada único sin conocer qué nodo específico atiende su petición.</li>
+      <li><strong>Autocuración (<em>self-healing</em>):</strong> el orquestador supervisa el estado de procesos o contenedores y reinicia o reprograma automáticamente las instancias degradadas.</li>
+    </ul>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 22%;">Categoría</th>
+          <th style="width: 24%;">Herramienta / Tecnología</th>
+          <th style="width: 54%;">Función principal en la arquitectura de clústeres</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Orquestación de contenedores</strong></td>
+          <td>Kubernetes</td>
+          <td>Plataforma estándar para desplegar, escalar y operar contenedores en clústeres. Utiliza un plano de control (<code>kube-apiserver</code>, <code>kube-scheduler</code>, <code>kube-controller-manager</code> y almacén distribuido <code>etcd</code>) en topologías <em>stacked</em> o externas, y nodos <em>worker</em> con <code>kubelet</code> y <code>kube-proxy</code> (Kubernetes, s. f.).</td>
+        </tr>
+        <tr>
+          <td><strong>Orquestación nativa</strong></td>
+          <td>Docker Swarm</td>
+          <td>Modo de clúster integrado directamente en Docker Engine. Coordina nodos <em>manager</em> (consenso Raft) y <em>worker</em>, gestiona servicios replicados, red <em>overlay</em> y <em>routing mesh</em> interno para balanceo (Docker Inc., s. f.).</td>
+        </tr>
+        <tr>
+          <td><strong>Alta disponibilidad de sistema (HA)</strong></td>
+          <td>Pacemaker + Corosync</td>
+          <td>Pacemaker actúa como gestor de recursos de clúster (CRM) a nivel de sistema operativo, mientras Corosync provee mensajería y membresía entre nodos. Ideal para IPs virtuales, bases de datos y sistemas de archivos compartidos (ClusterLabs, s. f.).</td>
+        </tr>
+        <tr>
+          <td><strong>Balanceo de carga</strong></td>
+          <td>HAProxy, NGINX, MetalLB</td>
+          <td>Distribuyen el tráfico entrante (norte-sur) entre nodos saludables del clúster y evitan que un único servidor reciba toda la carga de solicitudes.</td>
+        </tr>
+        <tr>
+          <td><strong>Almacenamiento distribuido</strong></td>
+          <td>Ceph (RADOS / CRUSH)</td>
+          <td>Plataforma de almacenamiento definido por software unificada (objetos, bloques y archivos). Usa demonios OSD, monitores (MON) y el algoritmo CRUSH para replicar y ubicar datos sin tabla centralizada (Ceph Documentation, s. f.).</td>
+        </tr>
+        <tr>
+          <td><strong>Cómputo de alto rendimiento (HPC)</strong></td>
+          <td>Slurm Workload Manager</td>
+          <td>Planificador y gestor de trabajos para clústeres Linux y supercomputación. Sus demonios <code>slurmctld</code> y <code>slurmd</code> asignan nodos y colas para ejecutar tareas paralelas (SchedMD, s. f.).</td>
+        </tr>
+        <tr>
+          <td><strong>Base de virtualización</strong></td>
+          <td>Hipervisores (VMware, Hyper-V, VirtualBox, QEMU) y Docker</td>
+          <td>Proveen las máquinas virtuales o contenedores aislados que conforman los nodos e instancias ejecutadas dentro del clúster (SENA, 2024).</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.3. Tipos de clústeres</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Tipo de clúster</th>
+          <th style="width: 44%;">Propósito y funcionamiento</th>
+          <th style="width: 32%;">Casos de uso habituales</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Alta Disponibilidad (HA)</strong></td>
+          <td>Minimiza el tiempo de inactividad mediante redundancia. Puede operar en modo <em>activo-pasivo</em> (nodo de respaldo en espera) o <em>activo-activo</em> (todos los nodos atienden cargas simultáneamente).</td>
+          <td>Bases de datos críticas, servicios financieros, autenticación y portales transaccionales.</td>
+        </tr>
+        <tr>
+          <td><strong>Balanceo de Carga (<em>Load Balancing</em>)</strong></td>
+          <td>Reparte las solicitudes entrantes entre múltiples nodos equivalentes para maximizar el rendimiento y evitar cuellos de botella en un solo servidor.</td>
+          <td>Servidores web, APIs REST, microservicios y plataformas de comercio electrónico.</td>
+        </tr>
+        <tr>
+          <td><strong>Alto Rendimiento (HPC)</strong></td>
+          <td>Agrupa gran cantidad de procesadores, memoria y GPUs conectados por redes de baja latencia para resolver problemas complejos como una sola unidad de cálculo.</td>
+          <td>Simulaciones científicas, modelado climático, entrenamiento de modelos de IA y análisis genómico.</td>
+        </tr>
+        <tr>
+          <td><strong>Almacenamiento (<em>Storage</em>)</strong></td>
+          <td>Provee un espacio de almacenamiento unificado y tolerante a fallos replicando bloques u objetos entre distintos servidores físicos.</td>
+          <td>Respaldo masivo, volúmenes persistentes para contenedores y repositorios multimedia.</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.4. Tipos de procesamiento en clústeres</h2>
+    <p>Dependiendo de la naturaleza de la aplicación y del diseño del clúster, se pueden ejecutar distintos modelos de procesamiento:</p>
+    <ul>
+      <li><strong>Procesamiento paralelo:</strong> divide un problema computacional grande en múltiples subtareas que se ejecutan simultáneamente en distintos núcleos o nodos coordinados (frecuente en clústeres HPC con interfaces MPI gestionadas por Slurm).</li>
+      <li><strong>Procesamiento distribuido:</strong> reparte componentes o microservicios independientes a lo largo de varios nodos conectados por red, los cuales intercambian mensajes para cumplir un flujo de negocio completo (habitual en Kubernetes o Docker Swarm).</li>
+      <li><strong>Procesamiento por lotes (<em>Batch</em>):</strong> ejecuta grandes volúmenes de trabajos programados y no interactivos en colas de prioridad, optimizando el uso de recursos en horarios de baja demanda o tareas de análisis masivo.</li>
+      <li><strong>Procesamiento transaccional y en tiempo real:</strong> atiende peticiones concurrentes de usuarios con baja latencia y alta consistencia, apoyado en balanceadores de carga y réplicas activas que garantizan respuesta inmediata.</li>
+    </ul>
+
+    <h2>3.5. Ventajas y desventajas de las arquitecturas de clústeres</h2>
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 50%;">Ventajas</th>
+          <th style="width: 50%;">Desventajas y desafíos</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>
+            <ul>
+              <li><strong>Continuidad operativa y alta disponibilidad:</strong> elimina puntos únicos de fallo mediante conmutación automática.</li>
+              <li><strong>Escalabilidad flexible:</strong> permite crecer agregando nodos estándar (<em>scale-out</em>) según el aumento de tráfico.</li>
+              <li><strong>Mantenimiento sin interrupciones:</strong> es posible actualizar o reiniciar un nodo drenando sus cargas hacia otros nodos activos.</li>
+              <li><strong>Mejor aprovechamiento de recursos:</strong> la programación inteligente y los contenedores evitan hardware ocioso.</li>
+            </ul>
+          </td>
+          <td>
+            <ul>
+              <li><strong>Mayor complejidad técnica:</strong> exige conocimientos avanzados en redes, consenso distribuido, almacenamiento y monitoreo.</li>
+              <li><strong>Inversión inicial superior:</strong> requiere múltiples nodos, red redundante, balanceadores y energía/refrigeración acorde.</li>
+              <li><strong>Riesgo de inconsistencia (<em>split-brain</em>):</strong> una partición de red mal gestionada puede hacer que dos subgrupos asuman el control si no existe quórum impar.</li>
+              <li><strong>Latencia de comunicación:</strong> sincronizar estado o replicar datos entre nodos introduce sobrecarga de red frente a un entorno monolítico local.</li>
+            </ul>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.6. Análisis de riesgo, análisis de impacto (BIA) y gestión de prioridad</h2>
+    <p>
+      De acuerdo con la norma internacional <strong>ISO 22301:2019</strong> y la guía técnica <strong>NIST SP 800-34 Rev. 1</strong>, la configuración resiliente de servicios parte de comprender qué amenazas enfrenta la organización y qué procesos no pueden detenerse:
+    </p>
+    <ul>
+      <li><strong>Análisis de riesgo:</strong> consiste en identificar amenazas (fallas eléctricas o de hardware, ataques cibernéticos como <em>ransomware</em>, errores humanos de configuración o desastres naturales), evaluar las vulnerabilidades de la infraestructura y estimar la probabilidad de ocurrencia junto con su severidad. Su resultado orienta los controles preventivos (redundancia, copias de seguridad, aislamiento).</li>
+      <li><strong>Análisis de impacto en el negocio (BIA – <em>Business Impact Analysis</em>):</strong> evalúa las consecuencias financieras, operativas, legales y reputacionales que genera la interrupción de cada servicio a lo largo del tiempo. Además, identifica dependencias críticas (personal, aplicaciones, infraestructura de red, proveedores) y permite definir el <strong>MTPD</strong> (<em>Maximum Tolerable Period of Disruption</em>), es decir, el tiempo máximo que la organización puede sobrevivir sin un proceso antes de sufrir un daño irreversible.</li>
+      <li><strong>Gestión de prioridad:</strong> a partir del BIA y del análisis de riesgo, se clasifican los servicios en niveles de criticidad (por ejemplo: <em>Nivel 1 - Misión crítica</em>, <em>Nivel 2 - Esencial</em>, <em>Nivel 3 - Diferible</em>). Esta priorización define el orden exacto en que deben restaurarse los sistemas tras una falla y justifica la inversión técnica (asignando clústeres activo-activo a servicios críticos y estrategias más económicas a cargas secundarias).</li>
+    </ul>
+
+    <h2>3.7. Recuperación de desastres (DRP), RPO y RTO</h2>
+    <p>
+      El <strong>Plan de Recuperación de Desastres (DRP – <em>Disaster Recovery Plan</em>)</strong> reúne las estrategias técnicas y procedimientos paso a paso destinados a restaurar la infraestructura de TI, los datos y las aplicaciones luego de una interrupción grave (Swanson et al., 2010). Para dimensionar adecuadamente un DRP se utilizan dos métricas cuantitativas esenciales:
+    </p>
+    <ul>
+      <li><strong>RPO (<em>Recovery Point Objective</em> – Objetivo de Punto de Recuperación):</strong> define la <em>cantidad máxima aceptable de pérdida de datos medida en tiempo</em>. Por ejemplo, un RPO de 15 minutos implica que los respaldos o la replicación deben realizarse como máximo cada 15 minutos, de modo que ante un fallo no se pierda información más allá de ese umbral (Amazon Web Services [AWS], s. f.).</li>
+      <li><strong>RTO (<em>Recovery Time Objective</em> – Objetivo de Tiempo de Recuperación):</strong> define el <em>tiempo máximo tolerable de inactividad</em> desde que ocurre el incidente hasta que el servicio vuelve a estar operativo para los usuarios. Un RTO de 1 hora exige procedimientos automatizados o infraestructura secundaria lista para asumir la operación dentro de esa ventana (AWS, s. f.; Swanson et al., 2010).</li>
+    </ul>
+
+    <div class="figure">
+      <svg width="100%" height="185" viewBox="0 0 740 185" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Línea de tiempo RPO, RTO y MTPD">
+        <rect x="0" y="0" width="740" height="185" rx="8" fill="#f8fafc" stroke="#cbd5e1" />
+
+        <!-- Eje temporal principal -->
+        <line x1="40" y1="105" x2="700" y2="105" stroke="#0a2342" stroke-width="3" />
+        <polygon points="700,99 712,105 700,111" fill="#0a2342" />
+
+        <!-- Marcador 1: Último respaldo -->
+        <circle cx="150" cy="105" r="7" fill="#39a900" />
+        <text x="150" y="132" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">Último respaldo /</text>
+        <text x="150" y="145" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">Replicación válida</text>
+
+        <!-- Marcador 2: Incidente -->
+        <circle cx="340" cy="105" r="8" fill="#c8102e" />
+        <line x1="340" y1="30" x2="340" y2="165" stroke="#c8102e" stroke-width="1.5" stroke-dasharray="4,3" />
+        <text x="340" y="22" text-anchor="middle" fill="#c8102e" font-size="10.5" font-weight="700">OCURRENCIA DEL INCIDENTE</text>
+
+        <!-- Marcador 3: Servicio restaurado -->
+        <circle cx="545" cy="105" r="7" fill="#003893" />
+        <text x="545" y="132" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">Restauración del</text>
+        <text x="545" y="145" text-anchor="middle" fill="#1e293b" font-size="10" font-weight="700">servicio (DRP)</text>
+
+        <!-- Marcador 4: MTPD -->
+        <circle cx="655" cy="105" r="6" fill="#475569" />
+        <text x="655" y="132" text-anchor="middle" fill="#475569" font-size="9.5" font-weight="700">Límite MTPD</text>
+        <text x="655" y="145" text-anchor="middle" fill="#475569" font-size="9">Daño crítico</text>
+
+        <!-- Llave RPO -->
+        <rect x="152" y="54" width="186" height="28" rx="4" fill="#dcfce7" stroke="#39a900" />
+        <text x="245" y="72" text-anchor="middle" fill="#14532d" font-size="10.2" font-weight="700">RPO (Pérdida máx. de datos)</text>
+
+        <!-- Llave RTO -->
+        <rect x="342" y="54" width="201" height="28" rx="4" fill="#dbeafe" stroke="#003893" />
+        <text x="442" y="72" text-anchor="middle" fill="#1e3a8a" font-size="10.2" font-weight="700">RTO (Tiempo máx. de caída)</text>
+
+        <!-- Nota inferior -->
+        <text x="370" y="172" text-anchor="middle" fill="#475569" font-size="9.2">El RTO siempre debe ser menor o igual al MTPD definido en el Análisis de Impacto en el Negocio (BIA).</text>
+      </svg>
+      <div class="figure-caption">Figura 2. Relación entre RPO, RTO y MTPD antes y después de un evento disruptivo. Elaboración propia con base en ISO 22301:2019 y AWS (s. f.).</div>
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          <th style="width: 24%;">Estrategia de recuperación</th>
+          <th style="width: 34%;">Descripción técnica</th>
+          <th style="width: 22%;">RPO / RTO esperado</th>
+          <th style="width: 20%;">Costo relativo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Backup &amp; Restore</strong> (Sitio frío)</td>
+          <td>Copias de seguridad almacenadas en otro sitio o nube; la infraestructura se aprovisiona al ocurrir el desastre.</td>
+          <td>Horas a días (RPO/RTO altos)</td>
+          <td>Bajo</td>
+        </tr>
+        <tr>
+          <td><strong>Pilot Light</strong></td>
+          <td>Las bases de datos y datos centrales replican de forma continua en otra región; los servidores de aplicación permanecen apagados hasta el fallo.</td>
+          <td>Minutos (RPO) / Decenas de minutos (RTO)</td>
+          <td>Bajo - Moderado</td>
+        </tr>
+        <tr>
+          <td><strong>Warm Standby</strong> (Sitio tibio)</td>
+          <td>Copia reducida pero funcional del entorno productivo ejecutándose continuamente, lista para escalar rápidamente.</td>
+          <td>Segundos a minutos</td>
+          <td>Moderado</td>
+        </tr>
+        <tr>
+          <td><strong>Multi-Site Active/Active</strong> (Sitio caliente)</td>
+          <td>Múltiples regiones o centros de datos atienden tráfico en simultáneo con replicación continua y balanceo global.</td>
+          <td>Cercano a cero</td>
+          <td>Alto</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <h2>3.8. Planes de continuidad del negocio (BCP), gestión de crisis y pruebas de operación</h2>
+    <p>
+      Mientras el DRP se concentra en restaurar sistemas informáticos y datos, el <strong>Plan de Continuidad del Negocio (BCP – <em>Business Continuity Plan</em>)</strong> adopta una visión integral de toda la organización. Según <strong>ISO 22301:2019</strong>, un Sistema de Gestión de Continuidad del Negocio abarca personas, sedes físicas, proveedores, procedimientos manuales alternos y tecnología, garantizando que las funciones esenciales sigan operando a un nivel aceptable durante y después de un incidente grave (International Organization for Standardization [ISO], 2019).
+    </p>
+    <p>
+      Para ejecutar eficazmente el BCP durante eventos extremos, las organizaciones implementan una estructura formal de <strong>gestión de crisis</strong>, integrada por:
+    </p>
+    <ul>
+      <li><strong>Comité o Equipo de Gestión de Crisis (CMT):</strong> grupo multidisciplinario con autoridad para declarar la emergencia, activar los planes de continuidad, asignar recursos y tomar decisiones estratégicas en tiempo real.</li>
+      <li><strong>Protocolos de comunicación:</strong> canales predefinidos (primarios y alternos) para informar de forma veraz y oportuna tanto al personal interno como a clientes, proveedores, usuarios y autoridades regulatorias.</li>
+      <li><strong>Escalamiento y procedimientos operativos:</strong> listas de verificación claras que evitan la improvisación cuando existe presión operativa.</li>
+    </ul>
+
+    <div class="callout-green">
+      <strong>Pruebas de operación y mejora continua:</strong> Tanto ISO 22301:2019 como NIST SP 800-34 Rev. 1 subrayan que un plan de recuperación o continuidad que nunca ha sido probado no ofrece garantía real de funcionamiento. Las pruebas periódicas validan los tiempos RTO/RPO reales y detectan fallos ocultos en respaldos, permisos o conectividad.
+    </div>
+
+    <p>Entre las principales modalidades de <strong>pruebas de operación</strong> se encuentran:</p>
+    <ol>
+      <li><strong>Pruebas de escritorio (<em>Tabletop exercises</em>):</strong> sesiones guiadas en las que el equipo de respuesta analiza paso a paso un escenario hipotético de falla para validar roles, contactos y rutas de decisión sin afectar la producción.</li>
+      <li><strong>Pruebas funcionales o simulaciones parciales:</strong> validación técnica de componentes específicos, como simular la caída de un nodo en un clúster Kubernetes o Docker Swarm para verificar el <em>failover</em>, o ejecutar la restauración real de una base de datos desde copia de seguridad en un entorno aislado.</li>
+      <li><strong>Pruebas integrales (<em>Full-scale exercises</em>):</strong> ejercicios completos con conmutación real hacia infraestructura alterna o multi-región bajo condiciones controladas, midiendo con cronómetro si se cumplen el RPO y el RTO comprometidos.</li>
+      <li><strong>Revisión posterior al ejercicio (<em>After-Action Review</em>):</strong> documentación de hallazgos, cuellos de botella y acciones correctivas que retroalimentan el análisis de riesgo, el BIA y el mantenimiento continuo del plan (Swanson et al., 2010).</li>
+    </ol>
+  </section>
+
+  <!-- 4. CONCLUSIONES -->
+  <section>
+    <h1>4. Conclusiones</h1>
+    <ul>
+      <li>La evolución desde la virtualización tradicional y los contenedores hacia las arquitecturas de <strong>clústeres</strong> permite transformar recursos aislados en plataformas resilientes, escalables y tolerantes a fallos, siempre que se gestionen adecuadamente aspectos como el consenso de estado, el balanceo de carga y la complejidad operativa.</li>
+      <li>Ninguna herramienta tecnológica (como Kubernetes, Docker Swarm, Pacemaker, Ceph o Slurm) garantiza por sí sola la continuidad de una organización si no se articula con un <strong>análisis de riesgo</strong> y un <strong>análisis de impacto en el negocio (BIA)</strong> que definan qué servicios son prioritarios y cuál es su tolerancia real ante interrupciones.</li>
+      <li>Las métricas <strong>RPO</strong> y <strong>RTO</strong> constituyen el puente cuantitativo entre las necesidades del negocio y la ingeniería de infraestructura: determinan la frecuencia de respaldo/replicación y el nivel de redundancia o automatización exigido por el DRP.</li>
+      <li>La verdadera resiliencia operativa se consolida mediante un <strong>Plan de Continuidad del Negocio (BCP)</strong> respaldado por protocolos claros de <strong>gestión de crisis</strong> y validado constantemente a través de <strong>pruebas de operación</strong> (ejercicios de escritorio, simulaciones de <em>failover</em> y pruebas integrales) bajo un ciclo de mejora continua.</li>
+    </ul>
+  </section>
+
+  <!-- 5. REFERENCIAS BIBLIOGRÁFICAS -->
+  <section>
+    <h1>5. Referencias Bibliográficas</h1>
+
+    <p class="apa-ref">
+      Amazon Web Services. (s. f.). <em>Disaster recovery of workloads on AWS: Recovery in the cloud</em>. AWS Well-Architected. https://docs.aws.amazon.com/whitepapers/latest/disaster-recovery-workloads-on-aws
+    </p>
+    <p class="apa-ref">
+      Ceph Documentation. (s. f.). <em>Architecture</em>. Ceph. https://docs.ceph.com/en/latest/architecture/
+    </p>
+    <p class="apa-ref">
+      ClusterLabs. (s. f.). <em>Pacemaker: A scalable high availability cluster resource manager</em>. https://www.clusterlabs.org/
+    </p>
+    <p class="apa-ref">
+      Docker Inc. (s. f.). <em>Swarm mode overview</em>. Docker Docs. https://docs.docker.com/engine/swarm/
+    </p>
+    <p class="apa-ref">
+      International Organization for Standardization. (2019). <em>ISO 22301:2019 Security and resilience — Business continuity management systems — Requirements</em>. https://www.iso.org/standard/75106.html
+    </p>
+    <p class="apa-ref">
+      Kubernetes. (s. f.). <em>Cluster architecture</em>. Kubernetes Documentation. https://kubernetes.io/docs/concepts/architecture/
+    </p>
+    <p class="apa-ref">
+      Kubernetes. (s. f.). <em>Options for highly available topology</em>. Kubernetes Documentation. https://kubernetes.io/docs/setup/production-environment/tools/kubeadm/ha-topology/
+    </p>
+    <p class="apa-ref">
+      SchedMD. (s. f.). <em>Slurm workload manager: Overview</em>. https://slurm.schedmd.com/overview.html
+    </p>
+    <p class="apa-ref">
+      Servicio Nacional de Aprendizaje [SENA]. (2024). <em>Tecnologías de virtualización: desde servidores hasta contenedores</em>. Grupo de Ejecución de la Formación Virtual.
+    </p>
+    <p class="apa-ref">
+      Swanson, M., Bowen, P., &amp; Phillips, A. (2010). <em>Contingency planning guide for federal information systems</em> (NIST Special Publication 800-34 Rev. 1). National Institute of Standards and Technology. https://csrc.nist.gov/pubs/sp/800/34/r1/final
+    </p>
+  </section>
+
+</body>
+</html>
